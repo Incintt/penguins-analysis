@@ -1,7 +1,7 @@
 # Ревью плана • 19.12.2026
 Роль plan-reviewer из .opencode/agents/plan-reviewer.md исполнил отдельный субагент Codex plan_reviewer.
 
-## Раунд 1 — NEEDS_CHANGES
+## Раунд 1 — NEEDS REVISION
 Ревьюер проверил URL из плана через urllib без авторизации. HTTP 200. До сбора прочитал только заголовок CSV. Получены species, island, bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g, sex. Для задачи достаточно трёх полей. Численная квота неизвестна, массовые запросы не нужны.
 
 |Замечание|Решение в версии 2|
