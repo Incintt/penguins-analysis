@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как агент проверяет исследование</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:4vw;background:#f4f6f2;color:#132f37;font:17px/1.55 system-ui,sans-serif}
+nav,footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:2px solid;padding:16px 0;font:600 14px monospace}
+a{color:#006958}h1{font-size:clamp(34px,6vw,65px);letter-spacing:-.05em;line-height:1.04;margin:38px 0 24px}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.025em}p{max-width:72ch}
+header{padding-bottom:20px}header p{font-size:21px}
+section{padding:clamp(14px,3vw,34px);background:white;margin-bottom:20px;border-radius:16px;break-inside:avoid}
+section>:first-child{margin-top:0}strong{color:#087262}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:12px 5px;text-align:left;border-bottom:1px solid #dfe7e5;vertical-align:top}
+th{font-size:14px;color:#49616a}svg{width:100%;height:auto}button{font:inherit;background:white;border:1px solid #bdcdca;padding:6px 12px;border-radius:22px;cursor:pointer;margin:3px}
+button[aria-pressed=true]{background:#132f37;color:white}
+aside{background:#123842;color:white;border-radius:15px;padding:24px;margin:18px 0;font-size:19px}
+code{overflow-wrap:anywhere}small{color:#476069}
+@media(max-width:600px){table{font-size:13px}td,th{padding:8px 2px}table.stack tr{display:block;margin-bottom:16px}table.stack td{display:block}table.stack th{display:none}table.stack td:first-child{font-weight:bold}}
+@media print{button{display:none}circle{visibility:visible!important}body{padding:0;font-size:12px}h1{font-size:32px}}
+</style></head>
+<body><nav>PALMER / 02 <a href="report.html">К исследованию →</a></nav><main><header><h1>Как агент проверяет исследование</h1></header>
+    <p>Проект собран в Codex. Роль ревьюера выполнил отдельный субагент по файлу роли. Конфигурация OpenCode подготовлена для переноса. Сам OpenCode не запускался. MCP проверен локальным клиентом по stdio.</p>
+    <aside>Правила → план → ревью → исправления → APPROVED<br>↓<br>Снимок CSV → расчёты → независимая проверка MCP → два HTML</aside>
+    <section><h2>Компоненты и их задачи</h2><table class="stack"><tr><th>Файл и роль</th><th>Зачем нужен</th></tr><tr><td><a href="../AGENTS.md">Правила</a><br><small><code>AGENTS.md</code></small></td><td>Один источник и одна выборка для обоих вопросов. Блокирует сбор до одобрения.</td></tr><tr><td><a href="../PLAN.md">План</a><br><small><code>PLAN.md</code></small></td><td>Фиксирует вопросы, критерии полноты, единицы и контроль версии.</td></tr><tr><td><a href="../.opencode/agents/plan-reviewer.md">Субагент plan-reviewer</a><br><small><code>.opencode/agents/plan-reviewer.md</code></small></td><td>Проверил заголовок CSV до загрузки. Потребовал контроль пропусков, дисперсии и версии файла.</td></tr><tr><td><a href="../PLAN_REVIEW.md">Решение</a><br><small><code>PLAN_REVIEW.md</code></small></td><td>После доработки план получил APPROVED. Оба раунда сохранены.</td></tr><tr><td><a href="../.opencode/skills/html-report/SKILL.md">Навык html-report</a><br><small><code>.opencode/skills/html-report/SKILL.md</code></small></td><td>Задаёт шкалу медиан, легенду, таблицу и ограничения. Применён как инструкция при создании шаблона.</td></tr><tr><td><a href="../opencode.json">OpenCode</a><br><small><code>opencode.json</code></small></td><td>Подключает один локальный MCP через stdio. Для команд и правок запрашивает разрешение. Ревьюеру запрещены правки.</td></tr><tr><td><a href="../scripts/build.py">Сборка</a><br><small><code>scripts/build.py</code></small></td><td>Проверяет снимок, строит сводку и вызывает генераторы обеих страниц.</td></tr><tr><td><a href="../scripts/audit.py">MCP penguin-audit</a><br><small><code>scripts/audit.py</code></small></td><td>Инструмент check_summary повторно вычисляет медианы и r по суммам произведений. Только чтение фиксированных файлов.</td></tr><tr><td><a href="../scripts/test_mcp.py">Клиент проверки</a><br><small><code>scripts/test_mcp.py</code></small></td><td>Запускает сервер, получает перечень инструментов и вызывает проверку. При ошибке сборка останавливается.</td></tr></table></section>
+    <section><h2>Как повторить</h2><p>Из корня выполните <code>python scripts/build.py</code>. Отдельный тест сервера — <code>python scripts/test_mcp.py</code>. Сеть нужна только при отсутствии исходного CSV. Для сборки достаточно Python 3.10+ без пакетов и ключей.</p>
+    <h2>Что остановит сборку</h2><p>Неверная контрольная сумма, неизвестный вид, нулевая дисперсия или расхождение со вторым расчётом. При изменении исходных данных нужно заново согласовать план и пересмотреть контрольные числа и выводы.</p></section></main>
+<footer>PALMER PENGUINS · 2026 <a href="../README.md">README ↗</a></footer></body></html>
